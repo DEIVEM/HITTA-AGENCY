@@ -1,0 +1,476 @@
+/* ======================================================
+   HITTA DELIVERY SYSTEM – GLOBAL STYLES
+   Theme: Professional Orange
+====================================================== */
+
+:root {
+  --primary: #f97316;          /* Orange */
+  --primary-dark: #ea580c;
+  --secondary: #1f2937;        /* Dark gray */
+  --background: #f9fafb;
+  --white: #ffffff;
+  --gray: #6b7280;
+  --light-gray: #e5e7eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --accent: #2563eb;
+}
+
+/* ======================================================
+   RESET & BASE
+====================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--secondary);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.9;
+}
+
+/* ======================================================
+   NAVBAR
+====================================================== */
+
+.navbar {
+  background: var(--primary);
+  color: var(--white);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.navbar a {
+  color: var(--white);
+  margin-left: 16px;
+  font-weight: 500;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.logo img {
+  height: 40px;
+}
+
+/* ======================================================
+   LAYOUT
+====================================================== */
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* ======================================================
+   HERO / LANDING
+====================================================== */
+
+.hero {
+  background: linear-gradient(
+    135deg,
+    #fb923c,
+    #f97316,
+    #ea580c
+  );
+  color: var(--white);
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.95;
+}
+
+.cta-row {
+  margin-top: 30px;
+}
+
+/* ======================================================
+   GRID & CARDS
+====================================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.05);
+  text-align: left;
+}
+
+.grid .card {
+  text-align: center;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.grid .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0,0,0,.1);
+}
+
+.icon {
+  width: 48px;
+  margin-bottom: 12px;
+}
+
+/* ======================================================
+   FORMS
+====================================================== */
+
+form {
+  margin-top: 10px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--light-gray);
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+button,
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+
+.btn-success {
+  background: var(--success);
+  color: var(--white);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+}
+
+/* ======================================================
+   TABLES
+====================================================== */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.table th {
+  background: var(--primary);
+  color: var(--white);
+  padding: 12px;
+  text-align: left;
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+/* ======================================================
+   BADGES
+====================================================== */
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.badge.pending {
+  background: var(--accent);
+}
+
+.badge.approved {
+  background: var(--success);
+}
+
+.badge.rejected {
+  background: var(--danger);
+}
+
+/* ======================================================
+   MODAL
+====================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 26px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp .25s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0 }
+  to { transform: translateY(0); opacity: 1 }
+}
+
+.close {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ======================================================
+   MAP
+====================================================== */
+
+#map {
+  width: 100%;
+  height: 380px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+.footer {
+  background: #1f2937;
+  color: var(--white);
+  padding: 20px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .cta-row button,
+  .cta-row a {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.status { font-weight:bold; }
+.status.pending { color:gray; }
+.status.assigned { color:blue; }
+.status.in_transit { color:orange; }
+.status.completed { color:green; }
+.status.cancelled { color:red; }
+
+/* ===== HEADER ===== */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 25px;
+    background: #111;
+    border-bottom: 3px solid #ff9800;
+}
+
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    height: 45px;
+    width: auto;
+}
+
+.brand-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff9800;
+    letter-spacing: 2px;
+}
+
+.top-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.top-nav a:hover {
+    color: #ff9800;
+}
+@media (max-width: 600px) {
+    .brand-text {
+        display: none;
+    }
+}
+
+.form-check {
+    margin: 15px 0;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    user-select: none;
+}
+
+.checkbox-container a {
+    color: #ff7a18;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.checkbox-container a:hover {
+    text-decoration: underline;
+}
+
+/* Hide default checkbox */
+.checkbox-container input {
+    display: none;
+}
+
+/* Custom checkbox */
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+/* Checked state */
+.checkbox-container input:checked + .checkmark {
+    background-color: #ff7a18;
+    border-color: #ff7a18;
+}
+
+/* Check icon */
+.checkbox-container input:checked + .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.form-check {
+    display: flex;
+    justify-content: center;
+}
+
+
+
+
+
